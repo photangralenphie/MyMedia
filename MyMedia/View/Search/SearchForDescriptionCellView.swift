@@ -13,13 +13,14 @@ struct SearchForDescriptionCellView: View {
 	@Environment(SearchVm.self) private var searchVm
 
 	@State private var showMoreButton = false
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	var body: some View {
 		NavigationLink {
 			MediaItemDestinationView(mediaItem: mediaItem)
 		} label: {
 			HStack(alignment: .top) {
-				ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", scale: 0.3)
+				ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", aspectRatio: artworkAspectRatio, scale: 0.3)
 
 				VStack(alignment: .leading, spacing: 2) {
 					Text(mediaItem.title)

@@ -14,6 +14,8 @@ struct SearchForTitleView: View {
 	let preview: Bool
 	@Environment(SearchVm.self) private var searchVm
 
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
+
     var body: some View {
 		let mediaItemsFilteredByTitle = preview ? Array(searchVm.mediaItemsFilteredByTitle.prefix(LayoutConstants.numPreviewSearchResults)) : searchVm.mediaItemsFilteredByTitle
 		if !mediaItemsFilteredByTitle.isEmpty {
@@ -22,7 +24,7 @@ struct SearchForTitleView: View {
 					MediaItemDestinationView(mediaItem: mediaItem)
 				} label: {
 					HStack(alignment: .top) {
-						ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", scale: 0.3)
+						ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", aspectRatio: artworkAspectRatio, scale: 0.3)
 
 						VStack(alignment: .leading) {
 							let highlightedTokens = SearchVm.highlightResult(mediaItem.title, matching: searchVm.searchText)

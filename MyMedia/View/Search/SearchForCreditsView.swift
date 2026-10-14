@@ -17,6 +17,8 @@ struct SearchForCreditsView: View {
     @Environment(SearchVm.self) private var searchVm
 	@Query(sort: \Person.name) private var people: [Person]
 
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
+
     var body: some View {
 		let filteredPeople = people.filter { searchVm.matchesQuery($0.name) }
 		let displayedPeople = preview ? Array(filteredPeople.prefix(LayoutConstants.numPreviewSearchResults)) : filteredPeople
@@ -35,7 +37,7 @@ struct SearchForCreditsView: View {
 						SearchForCreditsViewOverflowHiddenRow(spacing: 10) {
 							ForEach(person.creditedIn, id: \.id) { mediaItem in
 								VStack(alignment: .leading) {
-									ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", scale: 0.3)
+									ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "(\(String(mediaItem.year)))", aspectRatio: artworkAspectRatio, scale: 0.3)
 									Text(mediaItem.title)
 								}
 							}
