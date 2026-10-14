@@ -23,7 +23,7 @@ struct LayoutSectionHeader: View {
 		} else {
 			sectionHeader
 				.background(.regularMaterial)
-				.padding(.horizontal, -LayoutConstants.gridSpacing)
+				.padding(.horizontal, -GridView.gridSpacing)
 		}
     }
 }

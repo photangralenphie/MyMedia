@@ -9,6 +9,7 @@ struct CollectionCellView: View {
 
 	let collection: MediaCollection
 	@State private var showEditSheet: Bool = false
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
     var body: some View {
 		NavigationLink {
@@ -24,7 +25,7 @@ struct CollectionCellView: View {
 			.environment(\.mediaContext, .collection(collection))
 		} label: {
 			VStack(alignment: .leading) {
-				ArtworkView(imageData: collection.artwork, title: collection.title, subtitle: "\(collection.mediaItems.count) Item")
+				ArtworkView(imageData: collection.artwork, title: collection.title, subtitle: "\(collection.mediaItems.count) Item", aspectRatio: artworkAspectRatio)
 
 				Text(collection.title)
 

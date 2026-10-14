@@ -84,8 +84,8 @@ struct TvShowDetailView: View {
 										.clipShape(.rect(cornerRadius: LayoutConstants.cornerRadius / 2, style: .continuous))
 										.overlay {
 											if playButtonInArtwork {
-//												let height = nsImageFromData.size.height * (CGFloat(LayoutConstants.defaultArtworkWidth / 2) / nsImageFromData.size.width)
-//												PlayButtonOverlayView(mediaItem: episode, width: LayoutConstants.defaultArtworkWidth / 2, height: height)
+												let height = nsImageFromData.size.height * (CGFloat(LayoutConstants.defaultArtworkWidth / 2) / nsImageFromData.size.width)
+												PlayButtonOverlayView(mediaItem: episode, width: LayoutConstants.defaultArtworkWidth / 2, height: height)
 											}
 										}
 

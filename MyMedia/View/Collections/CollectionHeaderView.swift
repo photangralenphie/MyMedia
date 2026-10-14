@@ -13,10 +13,11 @@ struct CollectionHeaderView: View {
 	@Environment(\.dismiss) private var dismiss
 
 	@State private var showEditSheet: Bool = false
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
     var body: some View {
 		HStack(alignment: .bottom) {
-			ArtworkView(imageData: collection.artwork, title: collection.title, subtitle: "\(collection.mediaItems.count) Item", scale: 1.3)
+			ArtworkView(imageData: collection.artwork, title: collection.title, subtitle: "\(collection.mediaItems.count) Item", aspectRatio: artworkAspectRatio, scale: 1.3)
 
 			VStack(alignment: .leading) {
 				Text(LocalizedStringKey(collection.title))

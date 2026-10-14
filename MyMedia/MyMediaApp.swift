@@ -54,16 +54,12 @@ struct MyMediaApp: App {
 
 		AboutWindow()
 
+		HelpWindow()
+
 		Settings {
 			SettingsView()
 				.modelContainer(sharedModelContainer)
 				.environment(apiServer)
 		}
     }
-}
-
-extension MyMediaApp {
-	nonisolated	public static var version: String {
-		Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-	}
 }

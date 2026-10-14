@@ -14,12 +14,8 @@ struct GridView: View {
 
 	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
-	private var gridLayout: [GridItem] {
-		[GridItem(.adaptive(minimum: artworkAspectRatio.gridMinArtworkWidth, maximum: artworkAspectRatio.gridMaxArtworkWidth), spacing: LayoutConstants.gridSpacing, alignment: .top)]
-	}
-
     var body: some View {
-		LazyVGrid(columns: gridLayout, pinnedViews: [.sectionHeaders]) {
+		LazyVGrid(columns: Self.gridItems(for: artworkAspectRatio), pinnedViews: [.sectionHeaders]) {
 			if useSections {
 				ForEach(Array(groupedMediaItems.keys), id: \.self) { section in
 					Section {
@@ -36,6 +32,6 @@ struct GridView: View {
 				}
 			}
 		}
-		.padding(.horizontal, LayoutConstants.gridSpacing)
+		.padding(.horizontal, Self.gridSpacing)
     }
 }

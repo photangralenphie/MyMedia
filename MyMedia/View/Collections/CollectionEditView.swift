@@ -12,6 +12,7 @@ struct CollectionEditView: View {
 	public var vm: CollectionEditVm
 
 	@State private var showImageRemoveButton: Bool = false
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	@Environment(\.dismiss) private var dismiss
 	@Environment(\.modelContext) private var moc
@@ -21,7 +22,7 @@ struct CollectionEditView: View {
 			Text(vm.sheetTitle)
 				.font(.title)
 
-			ArtworkView(imageData: vm.imageData, title: vm.title, subtitle: "", scale: 1.4)
+			ArtworkView(imageData: vm.imageData, title: vm.title, subtitle: "", aspectRatio: artworkAspectRatio, scale: 1.4)
 				.onHover { showImageRemoveButton = $0 }
 				.overlay(alignment: .center) {
 					if vm.imageData == nil && vm.title.isEmpty {

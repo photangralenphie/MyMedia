@@ -31,6 +31,6 @@ struct ListView: View {
 				}
 			}
 		}
-		.padding(.horizontal, LayoutConstants.gridSpacing)
+		.padding(.horizontal, GridView.gridSpacing)
 	}
 }
