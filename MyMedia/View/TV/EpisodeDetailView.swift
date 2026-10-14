@@ -11,14 +11,15 @@ struct EpisodeDetailView: View {
 
 	@AppStorage(PreferenceKeys.showLanguageFlags) private var showLanguageFlags: Bool = true
 	@AppStorage(PreferenceKeys.playButtonInArtwork) private var playButtonInArtwork: Bool = true
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	var body: some View {
 
 		List {
 			VStack(alignment: .leading, spacing: 20) {
 				HStack(alignment: .center, spacing: 20) {
-					ArtworkView(imageData: episode.artwork, title: episode.title, subtitle: "(\(String(episode.year)))")
-						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: episode) } }
+					ArtworkView(imageData: episode.artwork, title: episode.title, subtitle: "(\(String(episode.year)))", aspectRatio: artworkAspectRatio)
+						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: episode, aspectRatio: artworkAspectRatio) } }
 
 					VStack(alignment: .leading, spacing: 5) {
 						Spacer()

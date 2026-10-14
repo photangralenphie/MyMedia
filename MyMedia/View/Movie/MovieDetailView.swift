@@ -9,7 +9,6 @@ import SwiftUI
 struct MovieDetailView: View {
 
 	let movie: Movie
-	private let titleAndData: String
 
 	@AppStorage(PreferenceKeys.showLanguageFlags) private var showLanguageFlags: Bool = true
 	@AppStorage(PreferenceKeys.playButtonInArtwork) private var playButtonInArtwork: Bool = true
@@ -17,17 +16,14 @@ struct MovieDetailView: View {
 	@Environment(\.modelContext) private var moc
 	@Environment(\.dismiss) private var dismiss
 
-	init(movie: Movie) {
-		self.movie = movie
-		self.titleAndData = "\(movie.title) (\(String(movie.year)))"
-	}
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	var body: some View {
 		List {
 			VStack(alignment: .leading, spacing: 20) {
 				HStack(alignment: .center, spacing: 20) {
-					ArtworkView(imageData: movie.artwork, title: movie.title, subtitle: "(\(String(movie.year)))")
-						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: movie) } }
+					ArtworkView(imageData: movie.artwork, title: movie.title, subtitle: "(\(String(movie.year)))", aspectRatio: artworkAspectRatio)
+						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: movie, aspectRatio: artworkAspectRatio) } }
 
 					VStack(alignment: .leading, spacing: 5) {
 						Spacer()
@@ -104,7 +100,7 @@ struct MovieDetailView: View {
 				MediaItemActionsView(mediaItem: movie, applyShortcuts: true, onDelete: popNavigation)
 			}
 		}
-		.navigationTitle(titleAndData)
+		.navigationTitle("\(movie.title) (\(String(movie.year)))")
 	}
 
 	func popNavigation() {

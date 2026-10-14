@@ -13,6 +13,7 @@ struct TvShowDetailView: View {
 	private let episodes: [[Episode]]
 
 	@AppStorage(PreferenceKeys.playButtonInArtwork) private var playButtonInArtwork: Bool = true
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	init(tvShow: TvShow) {
 		self.tvShow = tvShow
@@ -29,8 +30,8 @@ struct TvShowDetailView: View {
 		List {
 			VStack(alignment: .leading, spacing: 20) {
 				HStack(alignment: .bottom, spacing: 20) {
-					ArtworkView(imageData: tvShow.artwork, title: tvShow.title, subtitle: "(\(String(tvShow.year)))")
-						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: tvShow) } }
+					ArtworkView(imageData: tvShow.artwork, title: tvShow.title, subtitle: "(\(String(tvShow.year)))", aspectRatio: artworkAspectRatio)
+						.overlay { if playButtonInArtwork { PlayButtonOverlayView(mediaItem: tvShow, aspectRatio: artworkAspectRatio) } }
 					VStack(alignment: .leading, spacing: 5) {
 						Text(tvShow.title)
 							.font(.largeTitle)
@@ -83,8 +84,8 @@ struct TvShowDetailView: View {
 										.clipShape(.rect(cornerRadius: LayoutConstants.cornerRadius / 2, style: .continuous))
 										.overlay {
 											if playButtonInArtwork {
-												let height = nsImageFromData.size.height * (CGFloat(LayoutConstants.defaultArtworkWidth / 2) / nsImageFromData.size.width)
-												PlayButtonOverlayView(mediaItem: episode, width: LayoutConstants.defaultArtworkWidth / 2, height: height)
+//												let height = nsImageFromData.size.height * (CGFloat(LayoutConstants.defaultArtworkWidth / 2) / nsImageFromData.size.width)
+//												PlayButtonOverlayView(mediaItem: episode, width: LayoutConstants.defaultArtworkWidth / 2, height: height)
 											}
 										}
 
