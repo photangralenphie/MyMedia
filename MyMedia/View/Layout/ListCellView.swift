@@ -14,10 +14,11 @@ struct ListCellView: View {
 	let subtitle: String?
 
 	@State private var height: Double = 0
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	var body: some View {
 		HStack {
-			ArtworkView(imageData: artwork, title: title, subtitle: artworkSubtitle, scale: 0.6)
+			ArtworkView(imageData: artwork, title: title, subtitle: artworkSubtitle, aspectRatio: artworkAspectRatio, scale: 0.6)
 
 			VStack(alignment: .leading) {
 

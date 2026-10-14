@@ -66,11 +66,12 @@ struct DetailListView: View {
 	]
 
 	@State private var selectedId: TableRowData.ID?
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
     var body: some View {
 		Table(of: TableRowData.self, selection: $selectedId, sortOrder: $sortOrder) {
 			TableColumn("Poster") { rowData in
-				ArtworkView(imageData: rowData.mediaItem.artwork, title: rowData.mediaItem.title, subtitle: "\(rowData.mediaItem.title)", scale: 0.3)
+				ArtworkView(imageData: rowData.mediaItem.artwork, title: rowData.mediaItem.title, subtitle: "\(rowData.mediaItem.title)", aspectRatio: artworkAspectRatio, scale: 0.3)
 					.mediaItemDraggable(mediaItem: rowData.mediaItem)
 					.accessibilityAddTraits(.isLink)
 					.onTapGesture { selectedId = rowData.id }
