@@ -3,6 +3,7 @@
 // Licensed under the MIT License.
 //
 
+#if DEBUG
 import Foundation
 
 struct DebugData {
@@ -142,3 +143,4 @@ struct DebugData {
 		names.map(Person.init(name:))
 	}
 }
+#endif
