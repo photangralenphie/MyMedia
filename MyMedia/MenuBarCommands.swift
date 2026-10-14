@@ -12,7 +12,7 @@ struct MenuBarCommands: Commands {
 	@Environment(\.openWindow) private var openWindow
 	@AppStorage(PreferenceKeys.useMiniSeries) private var useMiniSeries: Bool = true
 	@AppStorage(InterfaceStateKeys.selectedTab) private var selectedTab: String = Tabs.unwatched.id
-	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRadio = .horizontal
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
     var body: some Commands {
 		CommandGroup(replacing: .undoRedo) { EmptyView() }
@@ -30,13 +30,16 @@ struct MenuBarCommands: Commands {
 
 		CommandGroup(replacing: .appInfo) {
 			Button("About", systemImage: "info.circle") { openWindow(id: "about") }
+				.labelStyle(.titleAndIcon)
 			GitHubLink()
+				.labelStyle(.titleAndIcon)
 		}
 
 		CommandGroup(after: .sidebar) {
 			Button("Search", systemImage: Tabs.search.systemImage) {
 				selectedTab = Tabs.search.id
 			}
+			.labelStyle(.titleAndIcon)
 			.keyboardShortcut("f", modifiers: .command)
 
 			Menu("Sidebar Entries", systemImage: "checklist") {
@@ -58,6 +61,7 @@ struct MenuBarCommands: Commands {
 		CommandGroup(replacing: .help) {
 			Link(destination: URL(string: "https://github.com/photangralenphie/MyMedia/wiki")!) {
 				Label("MyMedia Help", systemImage: "lightbulb.led")
+					.labelStyle(.titleAndIcon)
 			}
 			.keyboardShortcut("?", modifiers: .command)
 		}
