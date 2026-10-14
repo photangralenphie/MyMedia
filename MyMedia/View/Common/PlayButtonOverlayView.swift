@@ -34,11 +34,18 @@ struct PlayButtonOverlayView: View {
 		return width * progress
 	}
 
-	init(mediaItem: any MediaItem, width: CGFloat = LayoutConstants.defaultArtworkWidth, height: CGFloat = LayoutConstants.defaultArtworkHeight, scale: CGFloat = 1.0) {
+	init(mediaItem: any MediaItem, width: CGFloat, height: CGFloat, scale: CGFloat) {
 		self.mediaItem = mediaItem
 		self.width = width * scale
 		self.height = height * scale
 		self.cornerRadius = LayoutConstants.cornerRadius * (width / LayoutConstants.defaultArtworkWidth) * scale
+	}
+
+	init(mediaItem: any MediaItem, aspectRatio: ArtworkAspectRatio, scale: CGFloat = 1.0) {
+		self.mediaItem = mediaItem
+		self.width = aspectRatio.width(scale)
+		self.height = aspectRatio.height(scale)
+		self.cornerRadius = aspectRatio.cornerRadius(scale)
 	}
 
 	private let progressBarHeight: CGFloat = 5

@@ -3,31 +3,23 @@
 // Licensed under the MIT License.
 //
 
+import AwesomeSwiftyComponents
 import SwiftUI
 
 struct ArtworkView: View {
 
-	let imageData: Data?
-	let title: String
-	let subtitle: String
+	private let imageData: Data?
+	private let title: String
+	private let subtitle: String
+	private let cornerRadius: CGFloat
+	private let size: CGSize
 
-	let cornerRadius: CGFloat
-	let size: CGSize
-
-	init(imageData: Data?, title: String, subtitle: String, scale: CGFloat = 1.0) {
+	init(imageData: Data?, title: String, subtitle: String, aspectRatio: ArtworkAspectRatio, scale: CGFloat = 1.0) {
 		self.imageData = imageData
 		self.title = title
 		self.subtitle = subtitle
-		self.cornerRadius = LayoutConstants.cornerRadius * scale
-		self.size = CGSize(width: LayoutConstants.defaultArtworkWidth * scale, height: LayoutConstants.defaultArtworkHeight * scale)
-	}
-
-	init(imageData: Data?, title: String, subtitle: String, size: CGSize) {
-		self.imageData = imageData
-		self.title = title
-		self.subtitle = subtitle
-		self.cornerRadius = LayoutConstants.cornerRadius * (size.width / LayoutConstants.defaultArtworkWidth)
-		self.size = size
+		self.size = aspectRatio.size(scale)
+		self.cornerRadius = aspectRatio.cornerRadius(scale)
 	}
 
 	var body: some View {

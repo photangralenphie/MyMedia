@@ -12,8 +12,14 @@ struct GridView: View {
 	let groupedMediaItems: OrderedDictionary<String, [any MediaItem]>
 	let filteredMediaItems: [any MediaItem]
 
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
+
+	private var gridLayout: [GridItem] {
+		[GridItem(.adaptive(minimum: artworkAspectRatio.gridMinArtworkWidth, maximum: artworkAspectRatio.gridMaxArtworkWidth), spacing: LayoutConstants.gridSpacing, alignment: .top)]
+	}
+
     var body: some View {
-		LazyVGrid(columns: LayoutConstants.gridLayout, pinnedViews: [.sectionHeaders]) {
+		LazyVGrid(columns: gridLayout, pinnedViews: [.sectionHeaders]) {
 			if useSections {
 				ForEach(Array(groupedMediaItems.keys), id: \.self) { section in
 					Section {
