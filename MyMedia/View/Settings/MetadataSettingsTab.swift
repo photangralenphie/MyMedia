@@ -13,7 +13,7 @@ struct MetadataSettingsTab: View {
 	@AppStorage(PreferenceKeys.downSizeArtwork) private var downSizeArtwork: Bool = true
 	@AppStorage(PreferenceKeys.downSizeArtworkWidth) private var downSizeArtworkWidth: Int = 1_000
 	@AppStorage(PreferenceKeys.downSizeArtworkHeight) private var downSizeArtworkHeight: Int = 1_000
-	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRadio = .horizontal
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
     var body: some View {
 		Form {
@@ -28,7 +28,7 @@ struct MetadataSettingsTab: View {
 				IconRadioGroup(
 					selection: $artworkAspectRatio,
 					distribution: .spaceEvenly,
-					items: ArtworkAspectRadio.allCases
+					items: ArtworkAspectRatio.allCases
 				)
 
 				ImageDownsizeToggle(isOn: $downSizeArtwork.animation())

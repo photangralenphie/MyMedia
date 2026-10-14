@@ -46,7 +46,7 @@ struct MenuBarCommands: Commands {
 			Divider()
 
 			Picker("Artwork", selection: $artworkAspectRatio) {
-				ForEach(ArtworkAspectRadio.allCases) { type in
+				ForEach(ArtworkAspectRatio.allCases) { type in
 					Label(type.title, systemImage: type.icon)
 						.tag(type)
 				}

@@ -3,8 +3,8 @@
 // Licensed under the MIT License.
 //
 
-import SwiftUI
 import AwesomeSwiftyComponents
+import SwiftUI
 
 enum BadgeStyle {
 	case outlined
@@ -143,13 +143,49 @@ enum ImportError: LocalizedError {
 	}
 }
 
-enum ArtworkAspectRadio: String, Codable, CaseIterable, Identifiable, IconRadioGroupItem {
+enum ArtworkAspectRatio: String, Codable, CaseIterable, Identifiable, IconRadioGroupItem {
 	case horizontal
 	case square
 	case vertical
-	
+
 	public var id: Self { self }
-	
+
+	public var aspectRatio: CGFloat {
+		switch self {
+			case .horizontal: 16 / 9
+			case .square: 1
+			case .vertical: 2 / 3
+		}
+	}
+
+	public var width: CGFloat {
+		switch self {
+			case .horizontal: 300
+			case .square: 200
+			case .vertical: 160
+		}
+	}
+
+	public var height: CGFloat { width / aspectRatio }
+
+	public var gridMinArtworkWidth: CGFloat { width * 5 / 6 }
+
+	public var gridMaxArtworkWidth: CGFloat { width * 4 / 3 }
+
+	public var size: CGSize { CGSize(width: width, height: height) }
+
+	public func size(_ scale: CGFloat) -> CGSize {
+		CGSize(width: width.scaled(by: scale), height: height.scaled(by: scale))
+	}
+
+	public func width(_ scale: CGFloat) -> CGFloat { width * scale }
+
+	public func height(_ scale: CGFloat) -> CGFloat { height * scale }
+
+	public var cornerRadius: CGFloat { 20 }
+
+	public func cornerRadius(_ scale: CGFloat) -> CGFloat { cornerRadius * scale }
+
 	public var title: String {
 		switch self {
 			case .horizontal: String(localized: "Horizontal")
@@ -157,7 +193,7 @@ enum ArtworkAspectRadio: String, Codable, CaseIterable, Identifiable, IconRadioG
 			case .vertical: String(localized: "Vertical")
 		}
 	}
-	
+
 	public var icon: String {
 		switch self {
 			case .horizontal: "rectangle.ratio.16.to.9"
