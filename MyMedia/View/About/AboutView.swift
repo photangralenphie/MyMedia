@@ -9,7 +9,6 @@ import SwiftUI
 struct AboutView: View {
 
 	private let currentYear = "2026"
-	private let version: String
 
 	private let aboutLeftWidth = CGFloat(100)
 
@@ -21,8 +20,6 @@ struct AboutView: View {
 	@State private var showDeveloperModeToast: Bool = false
 
 	init() {
-		self.version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-
 		if let asset = NSDataAsset(name: "CmarkGfmLicense"), let content = String(data: asset.data, encoding: .utf8) {
 			self.cmarkGfmLicense = content
 		} else {
@@ -60,7 +57,7 @@ struct AboutView: View {
 					.bold()
 
 				Group {
-					Text("Version \(version)")
+					Text("Version \(MyMediaApp.version)")
 					Text("© \(currentYear) [Jonas Helmer](https://github.com/photangralenphie)")
 				}
 				.font(.subheadline)

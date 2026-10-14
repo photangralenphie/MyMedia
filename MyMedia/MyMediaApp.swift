@@ -61,3 +61,9 @@ struct MyMediaApp: App {
 		}
     }
 }
+
+extension MyMediaApp {
+	nonisolated	public static var version: String {
+		Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+	}
+}
