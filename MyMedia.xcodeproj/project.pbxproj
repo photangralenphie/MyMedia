@@ -30,6 +30,11 @@
 			path = MyMedia;
 			sourceTree = "<group>";
 		};
+		DDCDE05030E2C712000A6FF4 /* changelog */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = changelog;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +57,7 @@
 		DD956C782D95D6EA0033A363 = {
 			isa = PBXGroup;
 			children = (
+				DDCDE05030E2C712000A6FF4 /* changelog */,
 				DD956C832D95D6EA0033A363 /* MyMedia */,
 				DD95FB952DC7E88800149619 /* Frameworks */,
 				DD956C822D95D6EA0033A363 /* Products */,
