@@ -27,9 +27,9 @@ enum HelpWindowType: Codable {
 		switch self {
 			case .changelog:
 				#if DEBUG
-				return URL(string: "https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/CHANGELOG.md")!
+				return URL(string: "https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/CHANGELOG.md")!
 				#else
-				return URL(string: "https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/tags/v\(MyMediaApp.version)/changelog/CHANGELOG.md")!
+				return URL(string: "https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/tags/v\(MyMediaApp.version)/CHANGELOG.md")!
 				#endif
 		}
 	}

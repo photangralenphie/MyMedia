@@ -1,4 +1,4 @@
-<p align="center" style="margin: 50px" ><img src="AppIcon-macOS-Default-1024x1024@2x.png" alt="MyMedia icon" width="200"></p>
+<p align="center" style="margin: 50px" ><img src="assets/AppIcon.png" alt="MyMedia icon" width="200"></p>
 <h1 align="center">MyMedia</h1>
 
 MyMedia is a simple app written purely in SwiftUI for displaying your local movie and TV show library.
@@ -20,7 +20,7 @@ It is supposed to be an alternative to Apples TV app, as it lacks a lot of funct
 </div>
 
 
-<img width="1397" height="817" alt="Screenshot 2025-09-28 at 18 56 30" src="uiPreview.png" />
+<img width="1241" height="801" alt="Screenshot of the user interface" src="assets/uiPreview.png" />
 
 ## Library 
 You can import Media files into MyMedia. All data is read from the included metadata of the file.
@@ -56,7 +56,7 @@ These features are currently planned (not in a particular order):
  - [x] ~~Episode Detail: A nice detail page for a single episode of a TV show.~~ (V2.0)
  - [x] ~~List and List-Detail Views.~~ (V2.0)
  - [x] ~~Library Search: Searching the complete library including descriptions, cast and crew.~~ (V3.0)
- - [ ] better support for vertical amd square artwork (planned for V3.1)
+ - [x] ~~Better support for vertical amd square artwork.~~ (V3.1)
  - [ ] Recent Tab: A view to show recently added Movies, TV Shows and episodes.
  - [ ] Support for more file types.
 
