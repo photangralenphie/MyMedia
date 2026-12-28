@@ -1,6 +1,6 @@
 # Changelog
 
-##  v3.1.0
+## v3.1.0
 
 Version 3.1 focuses on artwork and other small improvements and bug fixes.
 
