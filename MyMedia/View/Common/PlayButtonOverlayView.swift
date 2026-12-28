@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -34,11 +34,11 @@ struct PlayButtonOverlayView: View {
 		return width * progress
 	}
 
-	init(mediaItem: any MediaItem, width: CGFloat, height: CGFloat, scale: CGFloat) {
+	init(mediaItem: any MediaItem, width: CGFloat, height: CGFloat, cornerRadius: CGFloat) {
 		self.mediaItem = mediaItem
-		self.width = width * scale
-		self.height = height * scale
-		self.cornerRadius = LayoutConstants.cornerRadius * (width / LayoutConstants.defaultArtworkWidth) * scale
+		self.width = width
+		self.height = height
+		self.cornerRadius = cornerRadius
 	}
 
 	init(mediaItem: any MediaItem, aspectRatio: ArtworkAspectRatio, scale: CGFloat = 1.0) {

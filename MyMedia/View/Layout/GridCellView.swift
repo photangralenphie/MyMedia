@@ -14,18 +14,14 @@ struct GridCellView: View {
 	let subtitle: String?
 
 	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
-	@State private var height: Double = 0
 
     var body: some View {
 		VStack(alignment: .leading) {
 			GeometryReader { geometry in
 				let scale = geometry.size.width / artworkAspectRatio.width
 				ArtworkView(imageData: artwork, title: title, subtitle: artworkSubtitle, aspectRatio: artworkAspectRatio, scale: scale)
-					.onChange(of: geometry.size.width, initial: true) {
-						height = geometry.size.width / artworkAspectRatio.aspectRatio
-					}
 			}
-			.frame(height: height)
+			.aspectRatio(artworkAspectRatio.aspectRatio, contentMode: .fit)
 
 			Text("\(title) \(artworkSubtitle)")
 
@@ -36,5 +32,7 @@ struct GridCellView: View {
 					.foregroundStyle(.secondary)
 			}
 		}
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.contentShape(.rect)
     }
 }

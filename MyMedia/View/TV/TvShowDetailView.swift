@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -72,59 +72,7 @@ struct TvShowDetailView: View {
 			ForEach(episodes, id: \.first?.season) { season in
 				Section {
 					ForEach(season, id: \.id) { episode in
-						NavigationLink {
-							EpisodeDetailView(episode: episode)
-						} label: {
-							HStack(alignment: .center) {
-								if let imageData = episode.artwork, let nsImageFromData = NSImage(data: imageData) {
-									let episodeImage = Image(nsImage: nsImageFromData)
-										.resizable()
-										.scaledToFit()
-										.frame(width: LayoutConstants.defaultArtworkWidth / 2)
-										.clipShape(.rect(cornerRadius: LayoutConstants.cornerRadius / 2, style: .continuous))
-										.overlay {
-											if playButtonInArtwork {
-												let height = nsImageFromData.size.height * (CGFloat(LayoutConstants.defaultArtworkWidth / 2) / nsImageFromData.size.width)
-												PlayButtonOverlayView(mediaItem: episode, width: LayoutConstants.defaultArtworkWidth / 2, height: height)
-											}
-										}
-
-									if #available(macOS 26.0, *) {
-										episodeImage
-											.glassEffect(in: .rect(cornerRadius: 10, style: .continuous))
-									} else {
-										episodeImage
-									}
-								}
-
-								VStack(alignment: .leading, spacing: 5) {
-									Text("Episode \(episode.episode)")
-										.textCase(.uppercase)
-										.bold()
-										.foregroundStyle(.secondary)
-										.font(.body)
-									Text(episode.title)
-										.font(.title2)
-									Text(episode.episodeShortDescription ?? "")
-										.lineLimit(2)
-										.font(.body.leading(.loose))
-										.foregroundStyle(.secondary)
-								}
-								.padding(.leading)
-
-								Spacer()
-
-								Text(MetadataUtil.formatRuntime(minutes: episode.durationMinutes))
-
-								if !playButtonInArtwork {
-									PlayButton(mediaItem: episode)
-								}
-							}
-							.padding(.vertical, 5)
-							.contextMenu {
-								MediaItemActionsView(mediaItem: episode, applyShortcuts: false) {}
-							}
-						}
+						EpisodeCellView(episode: episode)
 					}
 				} header: {
 					Text("Season \(String(season.first!.season))")

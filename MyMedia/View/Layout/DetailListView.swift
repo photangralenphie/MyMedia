@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -76,7 +76,7 @@ struct DetailListView: View {
 					.accessibilityAddTraits(.isLink)
 					.onTapGesture { selectedId = rowData.id }
 			}
-			.width(LayoutConstants.defaultArtworkWidth * 0.3)
+			.width(artworkAspectRatio.width(0.3))
 
 			TableColumn("Title", value: \.title)
 

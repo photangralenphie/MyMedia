@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -14,19 +14,15 @@ struct ArtworkSelectorView: View {
 	@State private var isLoading: Bool = true
 	@State private var alternativeArtworks: [Data] = []
 
-	private let scale: Double
-	private let pickerWidth: Double
+	private let scale: Double = 0.65
+	private var pickerWidth: Double {
+		artworkAspectRatio.width(scale) + 20
+	}
 
 	@Environment(\.dismiss) private var dismiss
 	@Environment(\.modelContext) private var modelContext
 
-	init(tvShow: TvShow) {
-		self.tvShow = tvShow
-
-		let scale = 0.65
-		self.pickerWidth = LayoutConstants.defaultArtworkWidth * scale + 20
-		self.scale = scale
-	}
+	@AppStorage(PreferenceKeys.artworkAspectRatio) private var artworkAspectRatio: ArtworkAspectRatio = .horizontal
 
 	var body: some View {
 		let loadingIndicator = ProgressView().padding(.vertical, 35)
@@ -37,7 +33,7 @@ struct ArtworkSelectorView: View {
 					VStack {
 						Picker("Artwork:", selection: $imageData) {
 							ForEach(Array(alternativeArtworks.enumerated()).filter { $0.offset.isMultiple(of: 2) }, id: \.element) { _, artwork in
-								ArtworkView(imageData: artwork, title: "", subtitle: "", scale: scale)
+								ArtworkView(imageData: artwork, title: "", subtitle: "", aspectRatio: artworkAspectRatio, scale: scale)
 									.tag(artwork)
 							}
 						}
@@ -51,7 +47,7 @@ struct ArtworkSelectorView: View {
 					VStack {
 						Picker("", selection: $imageData) {
 							ForEach(Array(alternativeArtworks.enumerated()).filter { !$0.offset.isMultiple(of: 2) }, id: \.element) { _, artwork in
-								ArtworkView(imageData: artwork, title: "", subtitle: "", scale: scale)
+								ArtworkView(imageData: artwork, title: "", subtitle: "", aspectRatio: artworkAspectRatio, scale: scale)
 									.tag(artwork)
 							}
 						}
@@ -65,7 +61,7 @@ struct ArtworkSelectorView: View {
 					Divider()
 
 					Picker("None:", selection: $imageData) {
-						ArtworkView(imageData: nil, title: tvShow.title, subtitle: "(\(tvShow.year))", scale: scale)
+						ArtworkView(imageData: nil, title: tvShow.title, subtitle: "(\(tvShow.year))", aspectRatio: artworkAspectRatio, scale: scale)
 							.tag(Data())
 					}
 					.pickerStyle(.radioGroup)

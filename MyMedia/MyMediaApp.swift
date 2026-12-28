@@ -54,7 +54,7 @@ struct MyMediaApp: App {
 
 		AboutWindow()
 
-		HelpWindow()
+//		HelpWindow()
 
 		Settings {
 			SettingsView()

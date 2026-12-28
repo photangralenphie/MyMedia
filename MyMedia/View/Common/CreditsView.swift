@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -86,7 +86,10 @@ struct CreditsView: View {
 		return VStack(alignment: .leading) {
 			Text(creditKey.rawValue)
 				.textCase(.uppercase)
-				.creditHeadingStyle()
+				.bold()
+				.padding(.bottom, 2)
+				.font(.caption)
+				.foregroundStyle(.secondary)
 
 			if let people = credits[creditKey] {
 				ForEach(people) { person in

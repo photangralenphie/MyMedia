@@ -23,7 +23,7 @@ struct BookmarkStore {
 		}
 	}
 
-	/// Sets aor deletes bookmark for with the provided key.
+	/// Sets or deletes bookmark for with the provided key.
 	/// If no data is provided, the bookmark is deleted.
 	/// - Parameters:
 	///   - data: Data for the bookmark. If nil is passed the bookmark will be deleted.
