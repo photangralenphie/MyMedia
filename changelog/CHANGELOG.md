@@ -6,8 +6,9 @@ Version 3.1 focuses on artwork and other small improvements and bug fixes.
 
 ### Features:
 
-- In macOS 26 Apple switched from using landscape to portrait artworks in its own TV app. If you use portrait or square artwork, you can now switch to one of these options in the settings (Metadata -> Artwork). 
+- In macOS 26 Apple switched from using landscape to portrait artworks in its own TV app. If you use portrait or square artwork, you can now switch to one of these options in the settings. (Metadata -> Artwork) (closes [#21](https://github.com/photangralenphie/MyMedia/issues/21))
 ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.1.0/artworkAspectRatio.jpg)
+- Open the Changelog through the menu bar (Help -> Open Changelog)
 
 
 ### Enhancements:

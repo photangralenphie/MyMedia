@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -64,6 +64,10 @@ struct MenuBarCommands: Commands {
 					.labelStyle(.titleAndIcon)
 			}
 			.keyboardShortcut("?", modifiers: .command)
+
+			Button("Open Changelog") {
+				openWindow(value: HelpWindowType.changelog)
+			}
 		}
 
 		SidebarCommands()

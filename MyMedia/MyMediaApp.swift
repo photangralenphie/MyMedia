@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -54,7 +54,7 @@ struct MyMediaApp: App {
 
 		AboutWindow()
 
-//		HelpWindow()
+		HelpWindow()
 
 		Settings {
 			SettingsView()
