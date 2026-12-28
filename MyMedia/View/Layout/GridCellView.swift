@@ -23,7 +23,7 @@ struct GridCellView: View {
 			}
 			.aspectRatio(artworkAspectRatio.aspectRatio, contentMode: .fit)
 
-			Text("\(title) \(artworkSubtitle)")
+			Text(verbatim: "\(title) \(artworkSubtitle)")
 
 			if let subtitle {
 				Text(subtitle)

@@ -45,7 +45,7 @@ struct ArtworkSelectorView: View {
 					}
 
 					VStack {
-						Picker("", selection: $imageData) {
+						Picker(String(""), selection: $imageData) {
 							ForEach(Array(alternativeArtworks.enumerated()).filter { !$0.offset.isMultiple(of: 2) }, id: \.element) { _, artwork in
 								ArtworkView(imageData: artwork, title: "", subtitle: "", aspectRatio: artworkAspectRatio, scale: scale)
 									.tag(artwork)
@@ -53,6 +53,7 @@ struct ArtworkSelectorView: View {
 						}
 						.pickerStyle(.radioGroup)
 						.frame(width: pickerWidth)
+
 						if isLoading && !alternativeArtworks.count.isMultiple(of: 2) {
 							loadingIndicator
 						}

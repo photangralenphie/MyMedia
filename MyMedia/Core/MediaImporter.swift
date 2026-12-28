@@ -441,7 +441,8 @@ actor MediaImporter {
 
 	public static func showImportError(_ error: ImportError) {
 		Task { @MainActor in
-			CommandResource.shared.showError(message: error.errorDescription, title: "Error while Importing", errorCode: error.errorCode)
+			let title = String(localized: "Error while Importing")
+			CommandResource.shared.showError(message: error.errorDescription, title: title, errorCode: error.errorCode)
 		}
 	}
 }

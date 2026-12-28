@@ -40,7 +40,7 @@ struct MetadataSettingsTab: View {
 								.labelsHidden()
 								.frame(width: 50)
 
-							Text("x")
+							Text(verbatim: "x")
 
 							TextField("Height", value: $downSizeArtworkHeight, format: .number)
 								.labelsHidden()

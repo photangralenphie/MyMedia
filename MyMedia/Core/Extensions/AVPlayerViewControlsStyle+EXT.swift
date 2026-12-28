@@ -4,14 +4,13 @@
 //
 
 import AVKit
-import SwiftUI
 
 extension AVPlayerViewControlsStyle {
-	var name: LocalizedStringKey {
+	var name: String {
 		switch self {
-			case .inline: "Inline"
-			case .minimal: "Minimal"
-			case .floating: "Floating"
+			case .inline: String(localized: "Inline")
+			case .minimal: String(localized: "Minimal")
+			case .floating: String(localized: "Floating")
 			default: ""
 		}
 	}

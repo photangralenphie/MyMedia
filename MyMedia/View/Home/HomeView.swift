@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -59,7 +59,7 @@ struct HomeView: View {
 			Button("Get Help") { openURL(URL(string: "https://github.com/photangralenphie/MyMedia/wiki/Help-%E2%80%90-Error-Codes")!) }
 				.keyboardShortcut(.defaultAction)
 		} message: {
-			commandResource.errorMessage ?? Text("Unknown Error")
+			Text(commandResource.errorMessage ?? String(localized: "Unknown Error"))
 		}
 		.sheet(item: Bindable(commandResource).tvShowArtworkToEdit) { tvShow in
 			ArtworkSelectorView(tvShow: tvShow)

@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -79,7 +79,9 @@ struct ImportingView: View {
 
 			for file in files where !file.startAccessingSecurityScopedResource() {
 				_ = Task { @MainActor in
-					commandResource.showError(message: "Failed to gain access to the file \(file.absoluteString).", title: "Error while Importing", errorCode: 8)
+					let message = String(localized: "Failed to gain access to the file \(file.absoluteString).")
+					let title = String(localized: "Error while Importing")
+					commandResource.showError(message: message, title: title, errorCode: 8)
 				}
 				return
 			}
@@ -97,7 +99,9 @@ struct ImportingView: View {
 			for folderURL in folderURLs {
 				if !folderURL.startAccessingSecurityScopedResource() {
 					_ = Task { @MainActor in
-						commandResource.showError(message: "Failed to gain access to the selected folder.", title: "Error while Importing", errorCode: 9)
+						let message = String(localized: "Failed to gain access to the selected folder.")
+						let title = String(localized: "Error while Importing")
+						commandResource.showError(message: message, title: title, errorCode: 9)
 					}
 					return
 				}
@@ -113,7 +117,9 @@ struct ImportingView: View {
 							}
 						} catch {
 							_ = Task { @MainActor in
-								commandResource.showError(message: "Error reading file at \(fileURL.absoluteString)", title: "Error while Importing", errorCode: 10)
+								let message = String(localized: "Error reading file at \(fileURL.absoluteString)")
+								let title = String(localized: "Error while Importing")
+								commandResource.showError(message: message, title: title, errorCode: 10)
 							}
 							folderURL.stopAccessingSecurityScopedResource()
 							return

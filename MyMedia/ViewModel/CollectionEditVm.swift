@@ -67,9 +67,9 @@ class CollectionEditVm: Identifiable {
 		!title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
 	}
 
-	var sheetTitle: LocalizedStringKey { collection == nil ? "New Collection" : "Edit Collection" }
-	var sheetMainActionButtonTitle: LocalizedStringKey { collection == nil ? "Create" : "Save" }
-	var imageSizeDescription: LocalizedStringKey = ""
+	var sheetTitle: String { collection == nil ? String(localized: "New Collection") : String(localized: "Edit Collection") }
+	var sheetMainActionButtonTitle: String { collection == nil ? String(localized: "Create") : String(localized: "Save") }
+	var imageSizeDescription = String()
 
 	init() {
 		self.title = ""
@@ -113,7 +113,7 @@ class CollectionEditVm: Identifiable {
 			downsizedImageSize = MetadataUtil.getDownSizedImageSize(originalSize: image.size, maxSize: self.maxResolution)
 			let downsizedWidth = Int(downsizedImageSize!.width)
 			let downsizedHeight = Int(downsizedImageSize!.height)
-			imageSizeDescription = "\(originalWidth) x \(originalHeight) \(Image(systemName: "arrow.right")) \(downsizedWidth) x \(downsizedHeight)"
+			imageSizeDescription = "\(originalWidth) x \(originalHeight) → \(downsizedWidth) x \(downsizedHeight)"
 		} else {
 			downsizedImageSize = nil
 			imageSizeDescription = "\(originalWidth) x \(originalHeight)"

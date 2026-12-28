@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -118,13 +118,13 @@ enum ImportError: LocalizedError {
 	case failedToBuildCredits
 	case unknown(message: String)
 
-	var errorDescription: LocalizedStringKey {
+	var errorDescription: String {
 		switch self {
-			case .fileNotAccessible: "Could not access file."
-			case .missingMetadata(let type): metadataError(metadataType: type)
-			case .unknown(let message): "Unknown Error while reading file:\n\n\(message)."
-			case .failedToBuildCredits: "Failed to build credits."
-			case .noMetadataFound(let fileName): "No metadata found in file:\n\n\(fileName)\n\nPlease add metadata before importing."
+			case .fileNotAccessible: String(localized: "Could not access file.")
+			case .missingMetadata(let type): String(localized: "No \(type) found in metadata.")
+			case .unknown(let message): String(localized: "Unknown Error while reading file:\n\n\(message).")
+			case .failedToBuildCredits: String(localized: "Failed to build credits.")
+			case .noMetadataFound(let fileName): String(localized: "No metadata found in file:\n\n\(fileName)\n\nPlease add metadata before importing.")
 		}
 	}
 
@@ -136,10 +136,6 @@ enum ImportError: LocalizedError {
 			case .noMetadataFound: 7
 			case .failedToBuildCredits: 8
 		}
-	}
-
-	private func metadataError(metadataType: String) -> LocalizedStringKey {
-		"No \(metadataType) found in metadata."
 	}
 }
 

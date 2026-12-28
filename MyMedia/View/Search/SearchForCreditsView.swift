@@ -42,7 +42,7 @@ struct SearchForCreditsView: View {
 								}
 							}
 						} overflow: { count in
-							Text("+ \(count)")
+							Text(verbatim: "+ \(count)")
 						}
 					}
 

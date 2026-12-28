@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -150,7 +150,9 @@ extension IsWatchable {
 			} catch {
 				let watchableTitel = self.title
 				Task { @MainActor in
-					CommandResource.shared.showError(message: "Failed to resolve bookmark for \(watchableTitel).", title: "Error accessing media file", errorCode: 1)
+					let message = String(localized: "Failed to resolve bookmark for \(watchableTitel).")
+					let title = String(localized: "Error accessing media file")
+					CommandResource.shared.showError(message: message, title: title, errorCode: 1)
 				}
 				return nil
 			}
@@ -186,10 +188,14 @@ extension IsWatchable {
 				try process.run()
 				let data = pipe.fileHandleForReading.readDataToEndOfFile()
 				if let output = String(data: data, encoding: .utf8), !output.isEmpty {
-					CommandResource.shared.showError(message: "Failed to open Subler: \(output)", title: "Subler Error", errorCode: 2)
+					let message = String(localized: "Failed to open Subler: \(output)")
+					let title = String(localized: "Subler Error")
+					CommandResource.shared.showError(message: message, title: title, errorCode: 2)
 				}
 			} catch {
-				CommandResource.shared.showError(message: "Failed to open Subler: \(error.localizedDescription)", title: "Subler Error", errorCode: 3)
+				let message = String(localized: "Failed to open Subler: \(error.localizedDescription)")
+				let title = String(localized: "Subler Error")
+				CommandResource.shared.showError(message: message, title: title, errorCode: 3)
 			}
 			url.stopAccessingSecurityScopedResource()
 		}

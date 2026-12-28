@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -19,7 +19,7 @@ struct MediaItemDraggableModifier: ViewModifier {
 			.draggable(mediaItem.id.uuidString) {
 				let dragPreview = VStack(alignment: .leading) {
 					ArtworkView(imageData: mediaItem.artwork, title: mediaItem.title, subtitle: "", aspectRatio: artworkAspectRatio, scale: scale)
-					Text("\(mediaItem.title) - (\(String(mediaItem.year)))")
+					Text(verbatim: "\(mediaItem.title) - (\(String(mediaItem.year)))")
 				}
 				.padding(5)
 

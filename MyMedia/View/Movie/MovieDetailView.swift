@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -37,7 +37,7 @@ struct MovieDetailView: View {
 								Text(movie.releaseDate.formatted(date: .abbreviated, time: .omitted))
 
 								if !movie.genre.isEmpty {
-									Text("·")
+									Text(verbatim: "·")
 									Text(movie.genre.joined(separator: ", "))
 								}
 							}
@@ -100,7 +100,7 @@ struct MovieDetailView: View {
 				MediaItemActionsView(mediaItem: movie, applyShortcuts: true, onDelete: popNavigation)
 			}
 		}
-		.navigationTitle("\(movie.title) (\(String(movie.year)))")
+		.navigationTitle(Text(verbatim: "\(movie.title) (\(movie.year))"))
 	}
 
 	func popNavigation() {

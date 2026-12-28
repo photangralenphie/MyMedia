@@ -16,7 +16,7 @@ struct PersonView: View {
 
     var body: some View {
 		if let person {
-			LayoutSwitchingView(mediaItems: person.creditedIn, sorting: $sorting, viewPreference: $viewPreference, useSections: $useSections, navTitle: "\(person.name)") {
+			LayoutSwitchingView(mediaItems: person.creditedIn, sorting: $sorting, viewPreference: $viewPreference, useSections: $useSections, navTitle: LocalizedStringKey(person.name)) {
 				HStack {
 					VStack(alignment: .leading) {
 						Text(person.name)

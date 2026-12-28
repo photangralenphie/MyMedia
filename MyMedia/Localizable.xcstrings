@@ -1,12 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-      "shouldTranslate" : false
-    },
-    "\n" : {
-      "shouldTranslate" : false
-    },
     " QuickTime was not found." : {
       "localizations" : {
         "de" : {
@@ -16,9 +10,6 @@
           }
         }
       }
-    },
-    "·" : {
-      "shouldTranslate" : false
     },
     "# Episodes" : {
       "localizations" : {
@@ -31,39 +22,6 @@
       }
     },
     "%@" : {
-      "shouldTranslate" : false
-    },
-    "%@ - (%@)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ - (%2$@)"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
-    "%@ - %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ - %2$@"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
-    "%@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      },
       "shouldTranslate" : false
     },
     "%lld Episode" : {
@@ -286,40 +244,8 @@
         }
       }
     },
-    "%lld x %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld x %2$lld"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
-    "%lld x %lld %@ %lld x %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld x %2$lld %3$@ %4$lld x %5$lld"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
     "© %@ [Jonas Helmer](https://github.com/photangralenphie)" : {
       "shouldTranslate" : false
-    },
-    "+ %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+ %lld "
-          }
-        }
-      }
     },
     "About" : {
       "localizations" : {
@@ -501,9 +427,6 @@
         }
       }
     },
-    "AwesomeSwiftyComponents" : {
-      "shouldTranslate" : false
-    },
     "Browse" : {
       "localizations" : {
         "de" : {
@@ -553,9 +476,6 @@
           }
         }
       }
-    },
-    "cmark-gfm" : {
-      "shouldTranslate" : false
     },
     "Co-Director" : {
       "localizations" : {
@@ -666,9 +586,6 @@
           }
         }
       }
-    },
-    "Credits:" : {
-      "shouldTranslate" : false
     },
     "Danger Area!" : {
       "localizations" : {
@@ -975,7 +892,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehler beim Zugriff auf den Ordner"
+            "value" : "Fehler beim Zugriff auf den gewählten Ordner."
           }
         }
       }
@@ -995,7 +912,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fehler beim auflösen des Bookmark for %@."
+            "value" : "Fehler beim auflösen des Bookmark für %@."
           }
         }
       }
@@ -1080,9 +997,6 @@
         }
       }
     },
-    "GitHub" : {
-      "shouldTranslate" : false
-    },
     "Grid" : {
       "localizations" : {
         "de" : {
@@ -1109,6 +1023,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ausblenden"
+          }
+        }
+      }
+    },
+    "Horizontal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal"
           }
         }
       }
@@ -1417,9 +1341,6 @@
         }
       }
     },
-    "MyMedia" : {
-      "shouldTranslate" : false
-    },
     "MyMedia Help" : {
       "localizations" : {
         "de" : {
@@ -1429,9 +1350,6 @@
           }
         }
       }
-    },
-    "NetworkImage" : {
-      "shouldTranslate" : false
     },
     "New Collection" : {
       "localizations" : {
@@ -1520,6 +1438,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "API Dokumentation öffnen"
+          }
+        }
+      }
+    },
+    "Open Changelog" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versionsgeschichte öffnen"
           }
         }
       }
@@ -2086,6 +2014,16 @@
         }
       }
     },
+    "Square" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quadratisch"
+          }
+        }
+      }
+    },
     "Start API" : {
       "localizations" : {
         "de" : {
@@ -2175,12 +2113,6 @@
           }
         }
       }
-    },
-    "swift-markdown-ui" : {
-      "shouldTranslate" : false
-    },
-    "swiftui-introspect" : {
-      "shouldTranslate" : false
     },
     "This will delete all imported Movies, TV Shows and created Collections! The files on your device will not be deleted." : {
       "localizations" : {
@@ -2343,6 +2275,16 @@
         }
       }
     },
+    "Vertical" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertikal"
+          }
+        }
+      }
+    },
     "View" : {
       "localizations" : {
         "de" : {
@@ -2382,9 +2324,6 @@
           }
         }
       }
-    },
-    "x" : {
-      "shouldTranslate" : false
     },
     "Year" : {
       "localizations" : {

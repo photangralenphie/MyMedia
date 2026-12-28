@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -52,7 +52,7 @@ struct AboutView: View {
 			.padding(.trailing)
 
 			VStack(alignment: .leading) {
-				Text("MyMedia")
+				Text(verbatim: "MyMedia")
 					.font(.title)
 					.bold()
 
@@ -66,7 +66,7 @@ struct AboutView: View {
 				Divider()
 					.padding(.bottom)
 
-				Text("Credits:")
+				Text(verbatim: "Credits:")
 
 				ScrollView {
 					AboutCreditsButtonsView(licence: $licence, showCmarkGfmLicense: $showCmarkGfmLicense)

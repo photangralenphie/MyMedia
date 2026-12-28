@@ -1,5 +1,5 @@
 //
-// Copyright © 2025 MyMedia.
+// Copyright © 2026 MyMedia.
 // Licensed under the MIT License.
 //
 
@@ -25,28 +25,28 @@ class CommandResource {
 	public var tvShowArtworkToEdit: TvShow?
 
 	// Error Handling - curent # of error codes: 10
-	private var _errorMessageLines: [LocalizedStringKey]?
-	public var errorMessage: Text? {
+	private var _errorMessageLines: [String]?
+	public var errorMessage: String? {
 		guard let _errorMessageLines else { return nil }
-		var message = Text("")
+		var message = ""
 		for msg in _errorMessageLines {
-			message = message + Text(msg)
-			message = message + Text("\n")
+			message = message + msg
+			message = message + "\n"
 		}
 
 		return message
 	}
-	private(set) var errorTitle: LocalizedStringKey = ""
+	private(set) var errorTitle: String = ""
 
-	public func showError(message: LocalizedStringKey, title: LocalizedStringKey, errorCode: Int) {
+	public func showError(message: String, title: String, errorCode: Int) {
 		errorTitle = message
-		_errorMessageLines = [title, LocalizedStringKey("Error code: #\(errorCode)")]
+		_errorMessageLines = [title, String(localized: "Error code: #\(errorCode)")]
 	}
 
-	public func appendErrorMessage(_ message: LocalizedStringKey, errorCode: Int) {
+	public func appendErrorMessage(_ message: String, errorCode: Int) {
 		if var _errorMessageLines {
 			_errorMessageLines.append(message)
-			_errorMessageLines.append(LocalizedStringKey("Error code: #\(errorCode)"))
+			_errorMessageLines.append(String(localized: "Error code: #\(errorCode)"))
 			self._errorMessageLines = _errorMessageLines
 		}
 	}

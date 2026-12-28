@@ -8,7 +8,7 @@ import SwiftUI
 struct GitHubLink: View {
     var body: some View {
 		Link(destination: URL(string: "https://github.com/photangralenphie/MyMedia")!) {
-			Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+			Label(String("GitHub"), systemImage: "chevron.left.forwardslash.chevron.right")
 		}
     }
 }

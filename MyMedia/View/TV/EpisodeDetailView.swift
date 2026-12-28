@@ -87,7 +87,7 @@ struct EpisodeDetailView: View {
 				MediaItemActionsView(mediaItem: episode, applyShortcuts: true, onDelete: popNavigation)
 			}
 		}
-		.navigationTitle("\(episode.title) - \(episode.tvShow.title)")
+		.navigationTitle(Text(verbatim: "\(episode.title) - \(episode.tvShow.title)"))
 	}
 
 	func popNavigation() {
