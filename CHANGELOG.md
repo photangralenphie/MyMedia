@@ -7,7 +7,7 @@ Version 3.1 focuses on artwork and other small improvements and bug fixes.
 ### Features:
 
 - In macOS 26 Apple switched from using landscape to portrait artworks in its own TV app. If you use portrait or square artwork, you can now switch to one of these options in the settings. (Metadata -> Artwork) ([#21](https://github.com/photangralenphie/MyMedia/issues/21))
-![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/v3.1.0/artworkAspectRatio.jpg)
+![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/assets/v3.1.0/artworkAspectRatio.jpg)
 - Open the Changelog through the menu bar (Help -> Open Changelog)
 
 
@@ -49,7 +49,7 @@ Version 3.0 brings library search, Android TV support, and several other improve
 #### 3. Person Details:
  - You can now click on a person to show all media in which they are credited.
  - Accessible through the details of a media item or search.
- ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/assets/v3.0.0/person.jpg)
+ ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/assets/v3.0.0/credits.jpg)
 
 #### 4. MyMedia Server/API (optional):
  - You can now make your library accessible to other apps on your home network.
@@ -78,7 +78,7 @@ Version 3.0 brings library search, Android TV support, and several other improve
 
 ## v2.1.0
 
-![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/v2.1.0/artworkSelection.jpeg)
+![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/assets/v2.1.0/artworkSelection.jpeg)
 
 ### Features:
  - You can now select which season artwork to display in your library for a TV Show.
