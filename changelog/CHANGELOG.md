@@ -7,7 +7,7 @@ Version 3.1 focuses on artwork and other small improvements and bug fixes.
 ### Features:
 
 - In macOS 26 Apple switched from using landscape to portrait artworks in its own TV app. If you use portrait or square artwork, you can now switch to one of these options in the settings (Metadata -> Artwork). 
-![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.1.0/artworkSelection.jpeg)
+![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.1.0/artworkAspectRatio.jpg)
 
 
 ### Enhancements:
@@ -37,7 +37,7 @@ Version 3.0 brings library search, Android TV support, and several other improve
  - Search for titles and people, as well as descriptions of your media.
  - New tab for library-wide search.
  - Use CMD + F to switch to the search tab.
- ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/search.jpeg)
+ ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/search.jpg)
 
 #### 2. Android TV support:
  - MyMedia now runs on Android TV.
@@ -47,14 +47,14 @@ Version 3.0 brings library search, Android TV support, and several other improve
 #### 3. Person Details:
  - You can now click on a person to show all media in which they are credited.
  - Accessible through the details of a media item or search.
- ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/person.jpeg)
+ ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/person.jpg)
 
 #### 4. MyMedia Server/API (optional):
  - You can now make your library accessible to other apps on your home network.
  - Developers can now create their own apps compatible with the MyMedia API.
  - The Developer Settings tab contains API documentation and settings.
  - The Server/API is disabled by default and can be enabled through settings if needed.
- ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/apiSettings.jpeg)
+ ![Screenshot of the artwork selection feature](https://raw.githubusercontent.com/photangralenphie/MyMedia/refs/heads/main/changelog/assets/v3.0.0/apiSettings.jpg)
 
 #### 5. You can now pin Episodes.
 
