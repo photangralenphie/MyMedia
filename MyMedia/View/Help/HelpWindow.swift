@@ -38,6 +38,7 @@ enum HelpWindowType: Codable {
 struct HelpWindow: Scene {
 
 	@State private var text: String?
+	@State private var networkUnreachable = false
 
 	private var fontName: String {
 		let fontsToCheck = ["NewYork-Regular", "PTSerif-Regular", "TimesNewRomanPSMT"]
@@ -60,13 +61,20 @@ struct HelpWindow: Scene {
 		WindowGroup(for: HelpWindowType.self) { helpWindowType in
 			if let text {
 				NativeTextViewWrapper(text: .constant(text), configuration: styling, fontName: fontName, isEditable: false)
+			} else if networkUnreachable {
+				ContentUnavailableView {
+				Label("Network Error", systemImage: "wifi.exclamationmark")
+				} description: {
+					Text("Check your internet connection.")
+				} actions: {
+					Button("Retry") {
+						text = nil
+						Task { await fetchData(helpWindowType: helpWindowType.wrappedValue) }
+					}
+				}
 			} else {
 				ProgressView()
-					.task {
-						if let url = helpWindowType.wrappedValue?.url {
-							await fetchData(from: url)
-						}
-					}
+					.task { await fetchData(helpWindowType: helpWindowType.wrappedValue) }
 			}
 		}
 		.defaultSize(width: 700, height: 600)
@@ -75,12 +83,17 @@ struct HelpWindow: Scene {
 		.defaultLaunchBehavior(.suppressed)
 	}
 
-	private func fetchData(from url: URL) async {
+	private func fetchData(helpWindowType: HelpWindowType?) async {
+		guard let url = helpWindowType?.url else { return }
+
 		do {
-			let (data, _) = try await URLSession.shared.data(from: url)
+			let request = URLRequest(url: url, timeoutInterval: 15)
+			let (data, _) = try await URLSession.shared.data(for: request)
 			text = String(bytes: data, encoding: String.Encoding.utf8)
+		} catch URLError.timedOut, URLError.notConnectedToInternet, URLError.networkConnectionLost {
+			networkUnreachable = true
 		} catch {
-			print(error)
+			text = String(localized: "Error fetching changelog: ") + error.localizedDescription
 		}
 	}
 }

@@ -457,6 +457,16 @@
         }
       }
     },
+    "Check your internet connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe deine Internetverbindung."
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "de" : {
@@ -813,6 +823,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehler Code: #%lld"
+          }
+        }
+      }
+    },
+    "Error fetching changelog: " : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler beim Abrufen der Versionsgeschichte: "
           }
         }
       }
@@ -1351,6 +1371,16 @@
         }
       }
     },
+    "Network Error" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkfehler"
+          }
+        }
+      }
+    },
     "New Collection" : {
       "localizations" : {
         "de" : {
@@ -1778,6 +1808,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuelle Folge Fortsetzen"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
           }
         }
       }
@@ -2346,5 +2386,5 @@
       }
     }
   },
-  "version" : "1.0"
+  "version" : "1.3"
 }

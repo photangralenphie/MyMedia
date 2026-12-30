@@ -24,7 +24,7 @@ class CommandResource {
 	// TV Shows
 	public var tvShowArtworkToEdit: TvShow?
 
-	// Error Handling - curent # of error codes: 10
+	// Error Handling - current # of error codes: 11
 	private var _errorMessageLines: [String]?
 	public var errorMessage: String? {
 		guard let _errorMessageLines else { return nil }

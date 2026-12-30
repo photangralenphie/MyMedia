@@ -134,7 +134,7 @@ enum ImportError: LocalizedError {
 			case .missingMetadata: 5
 			case .unknown: 6
 			case .noMetadataFound: 7
-			case .failedToBuildCredits: 8
+			case .failedToBuildCredits: 11
 		}
 	}
 }
